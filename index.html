@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NutriTrack | Premium Nutrition Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0f1115;
+            --bg-grad-start: #13161c;
+            --bg-grad-end: #0f1115;
+            --bg-card: rgba(30, 35, 45, 0.7);
+            --bg-input: rgba(18, 20, 26, 0.8);
+
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+
+            --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        h1 i {
+            color: var(--accent-green);
+            -webkit-text-fill-color: initial;
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+        }
+
+        .date-display {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .card h2 i {
+            color: var(--primary);
+        }
+
+        /* Inputs */
+        input,
+        select {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.2s;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: #1a1d24;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #foodSelect {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        #quantity {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            flex: 0 0 auto;
+        }
+
+        .add-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .remove-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            padding: 8px;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+        }
+
+        .remove-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        /* Food List */
+        .food-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .food-item:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .food-info h4 {
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .food-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Totals */
+        .totals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .total-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .total-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .total-item h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        .calories {
+            color: var(--accent-yellow);
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .protein {
+            color: var(--accent-green);
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .carbs {
+            color: var(--accent-purple);
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Progress Bars */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .progress-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            border-radius: 14px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .goal-input {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .goal-input input {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+
+        .goal-btn {
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        .goal-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Water Tracker */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .water-tracker {
+            text-align: center;
+        }
+
+        .water-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+            margin: 10px 0;
+        }
+
+        .water-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .water-btn {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            flex-direction: column;
+            padding: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .water-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .water-btn:hover {
+            background: rgba(59, 130, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* History Table */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .water-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .water-btn {
+                flex-direction: row;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .water-btn i {
+                margin-bottom: 0;
+            }
+
+            /* History table scroll on mobile */
+            #historyLog {
+                margin: 0 -24px;
+                padding: 0 24px;
+            }
+
+            th,
+            td {
+                white-space: nowrap;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-apple-alt"></i> NutriTrack</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <div class="card food-input">
+            <h2><i class="fas fa-utensils"></i> Add Food Item</h2>
+            <div class="input-group">
+                <select id="foodSelect">
+                    <option value="">Select a food item</option>
+                    <option value="egg">Egg (1 whole)</option>
+                    <option value="roti">Roti (1 medium)</option>
+                    <option value="rice">Rice (100g cooked)</option>
+                    <option value="chicken">Chicken (100g cooked)</option>
+                    <option value="dal">Dal (1 karchi)</option>
+                    <option value="milk">Milk (250ml)</option>
+                    <option value="whey">Whey Protein (1 scoop)</option>
+                    <option value="banana">Banana (1 medium)</option>
+                    <option value="tofu">Tofu (100g)</option>
+                    <option value="custom">Custom food</option>
+                </select>
+                <input type="number" id="quantity" placeholder="Quantity" min="1" value="1">
+                <button class="add-btn" id="addFoodBtn"><i class="fas fa-plus"></i> Add</button>
+            </div>
+
+            <div id="customFoodInput" style="display: none;">
+                <div class="input-group">
+                    <input type="text" id="customFoodName" placeholder="Food name">
+                    <input type="number" id="customCalories" placeholder="Calories">
+                    <input type="number" id="customProtein" placeholder="Protein (g)">
+                    <input type="number" id="customCarbs" placeholder="Carbs (g)">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-list"></i> Today's Food Log</h2>
+            <div id="foodLog"></div>
+
+            <div class="totals-grid">
+                <div class="total-item">
+                    <h3>Calories</h3>
+                    <div class="total-value calories" id="totalCalories">0</div>
+                    <div>kcal</div>
+                </div>
+                <div class="total-item">
+                    <h3>Protein</h3>
+                    <div class="total-value protein" id="totalProtein">0</div>
+                    <div>grams</div>
+                </div>
+                <div class="total-item">
+                    <h3>Carbs</h3>
+                    <div class="total-value carbs" id="totalCarbs">0</div>
+                    <div>grams</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2><i class="fas fa-trophy"></i> Daily Goals</h2>
+                <div class="goals-grid">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Protein</span>
+                            <span id="proteinProgress">0/170g</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="proteinBar"
+                                style="width: 0%; background-color: var(--accent-green);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="proteinGoal" placeholder="Goal in grams">
+                            <button class="goal-btn" id="setProteinGoal">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Carbs</span>
+                            <span id="carbsProgress">0/170g</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="carbsBar"
+                                style="width: 0%; background-color: var(--accent-purple);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="carbsGoal" placeholder="Goal in grams">
+                            <button class="goal-btn" id="setCarbsGoal">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Calories</span>
+                            <span id="caloriesProgress">0/2200</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="caloriesBar"
+                                style="width: 0%; background-color: var(--accent-yellow);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="caloriesGoal" placeholder="Calorie limit">
+                            <button class="goal-btn" id="setCaloriesGoal">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Steps</span>
+                            <span id="stepsProgress">0/10000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="stepsBar"
+                                style="width: 0%; background-color: var(--accent-red);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="stepsInput" placeholder="Add steps">
+                            <button class="goal-btn" id="addStepsBtn">Add</button>
+                        </div>
+                        <div class="goal-input" style="margin-top:4px;">
+                            <input type="number" id="stepsGoal" placeholder="Goal steps">
+                            <button class="goal-btn" id="setStepsGoal">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Eggs</span>
+                            <span id="eggsProgress">0/4</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="eggsBar"
+                                style="width: 0%; background-color: var(--accent-purple);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="eggsGoal" placeholder="Eggs goal">
+                            <button class="goal-btn" id="setEggsGoal">Set</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Water</span>
+                            <span id="waterProgress">0/3L</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="waterBar"
+                                style="width: 0%; background-color: var(--accent-blue);"></div>
+                        </div>
+                        <div class="goal-input">
+                            <input type="number" id="waterGoal" placeholder="Liters goal" step="0.5">
+                            <button class="goal-btn" id="setWaterGoal">Set</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-message" id="statusMessage">
+                    <span class="on-track" id="trackStatus">Add foods to see your status</span>
+                </div>
+            </div>
+
+            <div class="card water-tracker">
+                <h2><i class="fas fa-tint"></i> Water Tracker</h2>
+                <div class="water-amount" id="waterAmount">0.0</div>
+                <div>liters consumed today</div>
+
+                <div class="water-progress">
+                    <div class="progress-header">
+                        <span>Daily Progress</span>
+                        <span id="waterPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="waterProgressBar"
+                            style="width: 0%; background-color: var(--accent-blue);"></div>
+                    </div>
+                </div>
+
+                <div class="water-buttons">
+                    <button class="water-btn" id="add250ml"><i class="fas fa-glass-water"></i> +250ml</button>
+                    <button class="water-btn" id="add500ml"><i class="fas fa-wine-bottle"></i> +500ml</button>
+                    <button class="water-btn" id="add1L"><i class="fas fa-wine-bottle"></i> +1L</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="historySection">
+            <h2><i class="fas fa-history"></i> History</h2>
+            <div id="historyLog" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--bg-secondary);">
+                            <th style="padding: 8px;">Date</th>
+                            <th style="padding: 8px;">Cals</th>
+                            <th style="padding: 8px;">Prot</th>
+                            <th style="padding: 8px;">Carbs</th>
+                            <th style="padding: 8px;">Steps</th>
+                            <th style="padding: 8px;">Water</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- History items will go here -->
+                    </tbody>
+                </table>
+                <div id="noHistoryMsg" style="text-align: center; padding: 20px; color: var(--text-secondary);">No
+                    history available yet.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <button class="reset-btn" id="resetBtn" style="width: 100%;">
+                <i class="fas fa-redo"></i> Reset Today's Data
+            </button>
+            <p
+                style="text-align: center; margin-top: var(--spacing-md); color: var(--text-secondary); font-size: 0.9rem;">
+                Data is automatically saved and will reset at midnight
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>NutriTrack • Minimal Nutrition Tracker • Data stored locally in your browser</p>
+        </div>
+    </div>
+
+    <script>
+        // Food database
+        const foodDatabase = {
+            egg: { name: "Egg (whole)", calories: 78, protein: 6.3, carbs: 0.6 },
+            roti: { name: "Roti (medium)", calories: 120, protein: 3.1, carbs: 20 },
+            rice: { name: "Rice (100g cooked)", calories: 130, protein: 2.7, carbs: 28 },
+            chicken: { name: "Chicken (100g cooked)", calories: 165, protein: 31, carbs: 0 },
+            dal: { name: "Dal (1 karchi)", calories: 150, protein: 9, carbs: 25 },
+            milk: { name: "Milk (250ml)", calories: 155, protein: 8, carbs: 12 },
+            whey: { name: "Whey Protein (1 scoop)", calories: 120, protein: 24, carbs: 3 },
+            banana: { name: "Banana (medium)", calories: 105, protein: 1.3, carbs: 27 },
+            tofu: { name: "Tofu (100g)", calories: 76, protein: 8, carbs: 1.9 }
+        };
+
+        // App state
+        let state = {
+            date: new Date().toDateString(),
+            foodLog: [],
+            waterIntake: 0, // in ml
+            steps: 0,
+            history: [],
+            goals: {
+                protein: 170,
+                calories: 2200,
+                water: 3, // in liters
+                eggs: 4,
+                carbs: 170,
+                steps: 10000
+            }
+        };
+
+        // DOM elements
+        const currentDateEl = document.getElementById('currentDate');
+        const foodSelectEl = document.getElementById('foodSelect');
+        const quantityEl = document.getElementById('quantity');
+        const customFoodInputEl = document.getElementById('customFoodInput');
+        const addFoodBtn = document.getElementById('addFoodBtn');
+        const foodLogEl = document.getElementById('foodLog');
+        const totalCaloriesEl = document.getElementById('totalCalories');
+        const totalProteinEl = document.getElementById('totalProtein');
+        const totalCarbsEl = document.getElementById('totalCarbs');
+        const waterAmountEl = document.getElementById('waterAmount');
+        const waterPercentageEl = document.getElementById('waterPercentage');
+        const waterProgressBar = document.getElementById('waterProgressBar');
+        const proteinProgressEl = document.getElementById('proteinProgress');
+        const proteinBar = document.getElementById('proteinBar');
+        const caloriesProgressEl = document.getElementById('caloriesProgress');
+        const caloriesBar = document.getElementById('caloriesBar');
+        const eggsProgressEl = document.getElementById('eggsProgress');
+        const eggsBar = document.getElementById('eggsBar');
+        const waterProgressEl = document.getElementById('waterProgress');
+        const trackStatusEl = document.getElementById('trackStatus');
+        const statusMessageEl = document.getElementById('statusMessage');
+        const historyTableBody = document.getElementById('historyTableBody');
+        const noHistoryMsg = document.getElementById('noHistoryMsg');
+
+        const carbsProgressEl = document.getElementById('carbsProgress');
+        const carbsBar = document.getElementById('carbsBar');
+        const stepsProgressEl = document.getElementById('stepsProgress');
+        const stepsBar = document.getElementById('stepsBar');
+
+        // Initialize the app
+        function init() {
+            loadState();
+            checkNewDay();
+            updateDate();
+            renderFoodLog();
+            updateTotals();
+            updateStepsDisplay();
+            updateWaterDisplay();
+            updateGoalsDisplay();
+            renderHistory();
+            setupEventListeners();
+            updateStatusMessage();
+        }
+
+        function loadState() {
+            const savedState = localStorage.getItem('nutriTrackState');
+            if (savedState) {
+                const loaded = JSON.parse(savedState);
+                state = { ...state, ...loaded };
+                state.goals = { ...state.goals, ...loaded.goals };
+
+                // Defaults for new fields
+                if (!state.goals.carbs) state.goals.carbs = 170;
+                if (!state.goals.steps) state.goals.steps = 10000;
+                if (state.steps === undefined) state.steps = 0;
+                if (!state.history) state.history = [];
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('nutriTrackState', JSON.stringify(state));
+            updateStatusMessage();
+        }
+
+        function checkNewDay() {
+            const today = new Date().toDateString();
+            if (state.date !== today) {
+                // Archive previous day
+                let calories = 0, protein = 0, carbs = 0;
+                state.foodLog.forEach(item => {
+                    calories += item.calories * item.quantity;
+                    protein += item.protein * item.quantity;
+                    carbs += item.carbs * item.quantity;
+                });
+
+                const historyEntry = {
+                    date: state.date,
+                    calories: Math.round(calories),
+                    protein: Math.round(protein),
+                    carbs: Math.round(carbs),
+                    steps: state.steps || 0,
+                    water: state.waterIntake
+                };
+
+                if (!state.history) state.history = [];
+                // Add to history if there was any activity
+                if (calories > 0 || (state.steps && state.steps > 0) || state.waterIntake > 0) {
+                    state.history.unshift(historyEntry);
+                    if (state.history.length > 30) state.history.pop();
+                }
+
+                state.date = today;
+                state.foodLog = [];
+                state.waterIntake = 0;
+                state.steps = 0;
+                saveState();
+            }
+        }
+
+        function updateDate() {
+            currentDateEl.textContent = state.date;
+        }
+
+        function renderFoodLog() {
+            foodLogEl.innerHTML = '';
+            state.foodLog.forEach((item, index) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'food-item';
+                itemEl.innerHTML = `
+                    <div class="food-info">
+                        <h4>${item.name} (x${item.quantity})</h4>
+                        <div class="food-meta">
+                            <span>${Math.round(item.calories * item.quantity)} kcal</span>
+                            <span>P: ${Math.round(item.protein * item.quantity)}g</span>
+                            <span>C: ${Math.round(item.carbs * item.quantity)}g</span>
+                        </div>
+                    </div>
+                    <button class="remove-btn" data-index="${index}"><i class="fas fa-times"></i></button>
+                `;
+                foodLogEl.appendChild(itemEl);
+            });
+        }
+
+        function renderHistory() {
+            historyTableBody.innerHTML = '';
+            if (!state.history || state.history.length === 0) {
+                noHistoryMsg.style.display = 'block';
+            } else {
+                noHistoryMsg.style.display = 'none';
+                state.history.forEach(day => {
+                    const row = document.createElement('tr');
+                    row.style.borderBottom = '1px solid var(--bg-card)';
+                    // Format date shortly (e.g. "Mon Feb 02")
+                    const dateParts = day.date.split(' ');
+                    const shortDate = `${dateParts[0]} ${dateParts[1]} ${dateParts[2]}`;
+
+                    row.innerHTML = `
+                        <td style="padding: 12px 8px;">${shortDate}</td>
+                        <td style="padding: 12px 8px; color: var(--accent-yellow);">${day.calories}</td>
+                        <td style="padding: 12px 8px; color: var(--accent-green);">${day.protein}g</td>
+                        <td style="padding: 12px 8px; color: var(--accent-purple);">${day.carbs}g</td>
+                         <td style="padding: 12px 8px; color: var(--accent-red);">${day.steps}</td>
+                        <td style="padding: 12px 8px; color: var(--accent-blue);">${day.water.toFixed(1)}L</td>
+                    `;
+                    historyTableBody.appendChild(row);
+                });
+            }
+        }
+
+        function updateTotals() {
+            let calories = 0;
+            let protein = 0;
+            let carbs = 0;
+
+            state.foodLog.forEach(item => {
+                calories += item.calories * item.quantity;
+                protein += item.protein * item.quantity;
+                carbs += item.carbs * item.quantity;
+            });
+
+            totalCaloriesEl.textContent = Math.round(calories);
+            totalProteinEl.textContent = Math.round(protein);
+            totalCarbsEl.textContent = Math.round(carbs);
+
+            // Update progress vars for goals display
+            const caloriesPct = Math.min(100, (calories / state.goals.calories) * 100);
+            caloriesBar.style.width = `${caloriesPct}%`;
+            caloriesProgressEl.textContent = `${Math.round(calories)}/${state.goals.calories}`;
+
+            const proteinPct = Math.min(100, (protein / state.goals.protein) * 100);
+            proteinBar.style.width = `${proteinPct}%`;
+            proteinProgressEl.textContent = `${Math.round(protein)}/${state.goals.protein}g`;
+
+            const carbsPct = Math.min(100, (carbs / state.goals.carbs) * 100);
+            carbsBar.style.width = `${carbsPct}%`;
+            carbsProgressEl.textContent = `${Math.round(carbs)}/${state.goals.carbs}g`;
+
+            // Calculate eggs check
+            let eggsCount = 0;
+            state.foodLog.forEach(item => {
+                if (item.name.toLowerCase().includes('egg')) {
+                    eggsCount += item.quantity;
+                }
+            });
+            const eggsPct = Math.min(100, (eggsCount / state.goals.eggs) * 100);
+            eggsBar.style.width = `${eggsPct}%`;
+            eggsProgressEl.textContent = `${eggsCount}/${state.goals.eggs}`;
+        }
+
+        function updateStepsDisplay() {
+            const stepsPct = Math.min(100, (state.steps / state.goals.steps) * 100);
+            stepsBar.style.width = `${stepsPct}%`;
+            stepsProgressEl.textContent = `${state.steps}/${state.goals.steps}`;
+        }
+
+        function updateWaterDisplay() {
+            waterAmountEl.textContent = state.waterIntake.toFixed(1);
+            const percentage = Math.min(100, (state.waterIntake / state.goals.water) * 100);
+            waterProgressBar.style.width = `${percentage}%`;
+            waterPercentageEl.textContent = `${Math.round(percentage)}%`;
+            waterProgressEl.textContent = `${state.waterIntake.toFixed(1)}/${state.goals.water}L`;
+        }
+
+        function updateGoalsDisplay() {
+            document.getElementById('proteinGoal').value = state.goals.protein || '';
+            document.getElementById('carbsGoal').value = state.goals.carbs || '';
+            console.log(state.goals.carbs);
+            document.getElementById('stepsGoal').value = state.goals.steps || '';
+            document.getElementById('caloriesGoal').value = state.goals.calories || '';
+            document.getElementById('eggsGoal').value = state.goals.eggs || '';
+            document.getElementById('waterGoal').value = state.goals.water || '';
+        }
+
+        function updateStatusMessage() {
+            let calories = 0;
+            state.foodLog.forEach(item => calories += item.calories * item.quantity);
+
+            if (calories > 0) {
+                if (calories > state.goals.calories) {
+                    trackStatusEl.textContent = "You've exceeded your calorie goal";
+                    trackStatusEl.style.color = "var(--accent-red)";
+                } else {
+                    trackStatusEl.textContent = "You're on track for today";
+                    trackStatusEl.style.color = "var(--accent-green)";
+                }
+            } else {
+                trackStatusEl.textContent = "Add foods to see your status";
+                trackStatusEl.style.color = "var(--text-primary)";
+            }
+        }
+
+        function setupEventListeners() {
+            // Food Select
+            foodSelectEl.addEventListener('change', () => {
+                if (foodSelectEl.value === 'custom') {
+                    customFoodInputEl.style.display = 'block';
+                } else {
+                    customFoodInputEl.style.display = 'none';
+                }
+            });
+
+            // Add Food
+            addFoodBtn.addEventListener('click', () => {
+                const foodType = foodSelectEl.value;
+                const quantity = parseFloat(quantityEl.value);
+
+                if (!foodType || quantity <= 0) return;
+
+                let foodItem = null;
+
+                if (foodType === 'custom') {
+                    const name = document.getElementById('customFoodName').value;
+                    const calories = parseFloat(document.getElementById('customCalories').value);
+                    const protein = parseFloat(document.getElementById('customProtein').value);
+                    const carbs = parseFloat(document.getElementById('customCarbs').value);
+
+                    if (name && !isNaN(calories)) {
+                        foodItem = {
+                            name,
+                            calories,
+                            protein: protein || 0,
+                            carbs: carbs || 0,
+                            quantity
+                        };
+                    }
+                } else {
+                    const dbItem = foodDatabase[foodType];
+                    if (dbItem) {
+                        foodItem = { ...dbItem, quantity };
+                    }
+                }
+
+                if (foodItem) {
+                    state.foodLog.push(foodItem);
+                    saveState();
+                    renderFoodLog();
+                    updateTotals();
+                    updateStatusMessage();
+
+                    // Reset inputs
+                    quantityEl.value = 1;
+                    if (foodType === 'custom') {
+                        document.getElementById('customFoodName').value = '';
+                        document.getElementById('customCalories').value = '';
+                        document.getElementById('customProtein').value = '';
+                        document.getElementById('customCarbs').value = '';
+                    }
+                }
+            });
+
+            // Remove Food
+            foodLogEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('.remove-btn');
+                if (btn) {
+                    const index = parseInt(btn.dataset.index);
+                    state.foodLog.splice(index, 1);
+                    saveState();
+                    renderFoodLog();
+                    updateTotals();
+                    updateStatusMessage();
+                }
+            });
+
+            // Water Buttons
+            document.getElementById('add250ml').addEventListener('click', () => {
+                state.waterIntake += 0.25;
+                saveState();
+                updateWaterDisplay();
+            });
+            document.getElementById('add500ml').addEventListener('click', () => {
+                state.waterIntake += 0.5;
+                saveState();
+                updateWaterDisplay();
+            });
+            document.getElementById('add1L').addEventListener('click', () => {
+                state.waterIntake += 1;
+                saveState();
+                updateWaterDisplay();
+            });
+
+            // Steps Button
+            document.getElementById('addStepsBtn').addEventListener('click', () => {
+                const stepsInput = document.getElementById('stepsInput');
+                const stepsVal = parseInt(stepsInput.value);
+                if (stepsVal > 0) {
+                    state.steps += stepsVal;
+                    stepsInput.value = '';
+                    saveState();
+                    updateStepsDisplay();
+                }
+            });
+
+            // Reset Button
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to reset today\'s data?')) {
+                    state.foodLog = [];
+                    state.waterIntake = 0;
+                    state.steps = 0;
+                    saveState();
+                    renderFoodLog();
+                    updateTotals();
+                    updateWaterDisplay();
+                    updateStepsDisplay();
+                    updateStatusMessage();
+                }
+            });
+
+            // Goals
+            document.getElementById('setProteinGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('proteinGoal').value);
+                if (val > 0) { state.goals.protein = val; saveState(); updateTotals(); }
+            });
+            document.getElementById('setCarbsGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('carbsGoal').value);
+                if (val > 0) { state.goals.carbs = val; saveState(); updateTotals(); }
+            });
+            document.getElementById('setCaloriesGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('caloriesGoal').value);
+                if (val > 0) { state.goals.calories = val; saveState(); updateTotals(); }
+            });
+            document.getElementById('setStepsGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('stepsGoal').value);
+                if (val > 0) { state.goals.steps = val; saveState(); updateStepsDisplay(); }
+            });
+            document.getElementById('setEggsGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('eggsGoal').value);
+                if (val > 0) { state.goals.eggs = val; saveState(); updateTotals(); }
+            });
+            document.getElementById('setWaterGoal').addEventListener('click', () => {
+                const val = parseFloat(document.getElementById('waterGoal').value);
+                if (val > 0) { state.goals.water = val; saveState(); updateWaterDisplay(); }
+            });
+        }
+
+        // Start initialization
+        init();
+    </script>
+</body>
+
+</html>
